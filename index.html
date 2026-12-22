@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Unit 9: In The Wild! - Ms. Ramezanzadeh</title>
+    <style>
+        /* ============================================================
+           PURE BUILT-IN CSS — ZERO EXTERNAL DEPENDENCIES
+           Soft pastel jungle theme, big touch-friendly buttons
+           ============================================================ */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: "Arial Rounded MT Bold", "Comic Sans MS", system-ui, -apple-system, sans-serif;
+            background: linear-gradient(150deg, #d8f3dc 0%, #fef9e7 50%, #e0f2fe 100%);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        .bg-deco {
+            position: fixed;
+            font-size: 3.4rem;
+            opacity: 0.14;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 4px solid #74c69d;
+            border-radius: 30px;
+            padding: 24px 20px;
+            box-shadow: 0 12px 28px rgba(30, 41, 59, 0.1), 0 8px 0 #95d5b2;
+            text-align: center;
+            animation: popIn 0.3s ease-out;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Top bar (shown on Menu, Game, Result) */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.94);
+            border: 3px solid #74c69d;
+            border-radius: 22px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(30, 41, 59, 0.08);
+            gap: 8px;
+        }
+
+        .player-pill {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1b4332;
+            background: #d8f3dc;
+            padding: 6px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 56%;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .star-pill {
+            background: #fef08a;
+            border: 2px solid #eab308;
+            color: #854d0e;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+
+        .icon-btn {
+            background: #e0f2fe;
+            border: 2px solid #38bdf8;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Typography */
+        .title-xl {
+            font-size: clamp(1.85rem, 6vw, 2.45rem);
+            color: #1b4332;
+            line-height: 1.15;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: 0.98rem;
+            color: #475569;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .teacher-badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            border: 2px solid #7dd3fc;
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        /* Inputs */
+        .name-input {
+            width: 100%;
+            max-width: 360px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+            background: #fefce8;
+            border: 3px solid #facc15;
+            border-radius: 18px;
+            padding: 14px 16px;
+            text-align: center;
+            outline: none;
+            margin-bottom: 8px;
+        }
+
+        .name-input:focus {
+            border-color: #eab308;
+            box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35);
+        }
+
+        .error-text {
+            color: #b91c1c;
+            font-size: 0.9rem;
+            font-weight: 700;
+            min-height: 22px;
+            margin-bottom: 8px;
+        }
+
+        /* Buttons */
+        .btn {
+            font-family: inherit;
+            font-weight: 700;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: translateY(3px);
+        }
+
+        .btn-primary {
+            background: #fde047;
+            color: #1e293b;
+            border: 3px solid #eab308;
+            box-shadow: 0 5px 0 #ca8a04;
+            font-size: 1.2rem;
+            padding: 14px 30px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .btn-primary:hover {
+            background: #fef08a;
+        }
+
+        .mode-btn {
+            width: 100%;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            border-radius: 22px;
+            border: 3px solid transparent;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #1e293b;
+            cursor: pointer;
+            transition: transform 0.12s ease;
+            font-family: inherit;
+        }
+
+        .mode-btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .mode-btn:active {
+            transform: translateY(3px);
+        }
+
+        .mode-1 {
+            background: #d8f3dc;
+            border-color: #52b788;
+            box-shadow: 0 5px 0 #40916c;
+        }
+
+        .mode-2 {
+            background: #fef08a;
+            border-color: #eab308;
+            box-shadow: 0 5px 0 #ca8a04;
+        }
+
+        .mode-3 {
+            background: #e0f2fe;
+            border-color: #38bdf8;
+            box-shadow: 0 5px 0 #0284c7;
+        }
+
+        .mode-4 {
+            background: #fce7f3;
+            border-color: #f472b6;
+            box-shadow: 0 5px 0 #db2777;
+        }
+
+        .mode-emoji {
+            font-size: 2.2rem;
+            background: rgba(255, 255, 255, 0.78);
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .mode-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .mode-desc {
+            font-size: 0.88rem;
+            color: #334155;
+            margin-top: 2px;
+        }
+
+        /* Game Arena */
+        .game-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 2px dashed #b7e4c7;
+        }
+
+        .btn-small {
+            background: #fef9e7;
+            border: 2px solid #facc15;
+            color: #1e293b;
+            font-size: 0.9rem;
+            padding: 7px 14px;
+            border-radius: 14px;
+            box-shadow: 0 3px 0 #eab308;
+        }
+
+        .progress-pill {
+            background: #e0f2fe;
+            border: 2px solid #7dd3fc;
+            color: #0c4a6e;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .big-emoji-circle {
+            width: 136px;
+            height: 136px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            background: #fef9e7;
+            border: 4px solid #74c69d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.6rem;
+            box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .animal-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #0f766e;
+            margin-bottom: 4px;
+        }
+
+        .question-text {
+            font-size: clamp(1.38rem, 5vw, 1.9rem);
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+            line-height: 1.25;
+        }
+
+        .btn-speaker {
+            background: #bae6fd;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 4px 0 #0284c7;
+            color: #0c4a6e;
+            font-size: 1rem;
+            padding: 10px 22px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+        }
+
+        /* Neutral answer buttons (no red/green hint before click!) */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .btn-neutral {
+            background: #fefce8;
+            border: 3px solid #facc15;
+            box-shadow: 0 5px 0 #ca8a04;
+            color: #1e293b;
+            font-size: 1.15rem;
+            padding: 16px 10px;
+            border-radius: 20px;
+        }
+
+        .btn-neutral:hover {
+            background: #fef08a;
+        }
+
+        /* Build the Question tiles */
+        .sentence-tray {
+            min-height: 68px;
+            background: #f8fafc;
+            border: 3px dashed #74c69d;
+            border-radius: 20px;
+            padding: 12px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tray-placeholder {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .word-tile {
+            font-family: inherit;
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: #fefce8;
+            color: #1e293b;
+            border: 3px solid #facc15;
+            box-shadow: 0 4px 0 #ca8a04;
+            border-radius: 16px;
+            padding: 10px 18px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .word-tile:active {
+            transform: translateY(2px);
+        }
+
+        .word-tile.placed {
+            background: #e0f2fe;
+            border-color: #38bdf8;
+            box-shadow: 0 4px 0 #0284c7;
+            color: #0c4a6e;
+        }
+
+        .word-tile.used {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .builder-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Phonics Cards */
+        .phonics-card {
+            background: #fefce8;
+            border: 3px solid #facc15;
+            box-shadow: 0 5px 0 #ca8a04;
+            border-radius: 22px;
+            padding: 16px 10px;
+            cursor: pointer;
+            font-family: inherit;
+            color: #1e293b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .phonics-card .p-emoji {
+            font-size: 3rem;
+        }
+
+        .phonics-card .p-word {
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        /* Feedback States (applied ONLY after answering) */
+        .state-correct {
+            background: #bbf7d0 !important;
+            border-color: #16a34a !important;
+            box-shadow: 0 5px 0 #15803d !important;
+            color: #14532d !important;
+        }
+
+        .state-wrong {
+            background: #fecaca !important;
+            border-color: #dc2626 !important;
+            box-shadow: 0 5px 0 #b91c1c !important;
+            color: #7f1d1d !important;
+        }
+
+        .feedback-box {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 20px;
+            border: 3px solid #74c69d;
+            background: #ecfdf5;
+            font-weight: 700;
+            color: #064e3b;
+        }
+
+        .feedback-box.wrong {
+            border-color: #f59e0b;
+            background: #fffbeb;
+            color: #78350f;
+        }
+
+        .feedback-title {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .feedback-sentence {
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-next {
+            background: #fde047;
+            border: 3px solid #eab308;
+            box-shadow: 0 4px 0 #ca8a04;
+            color: #1e293b;
+            font-size: 1.05rem;
+            padding: 10px 26px;
+            border-radius: 16px;
+        }
+
+        /* Win Screen */
+        .win-emoji {
+            font-size: 4rem;
+            margin-bottom: 8px;
+        }
+
+        .win-score-box {
+            background: #fef9e7;
+            border: 3px solid #facc15;
+            border-radius: 22px;
+            padding: 16px;
+            margin: 16px auto;
+            max-width: 300px;
+        }
+
+        .win-stars {
+            font-size: 2rem;
+            margin: 6px 0;
+        }
+
+        .win-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        @media (max-width: 420px) {
+            .card { padding: 18px 14px; }
+            .big-emoji-circle { width: 118px; height: 118px; font-size: 3.9rem; }
+            .btn-neutral { font-size: 1.02rem; padding: 14px 8px; }
+            .word-tile { font-size: 1.1rem; padding: 9px 14px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Decorative Jungle Emojis -->
+    <div class="bg-deco" style="top: 4%; left: 3%;">🌿</div>
+    <div class="bg-deco" style="top: 12%; right: 4%;">🌴</div>
+    <div class="bg-deco" style="bottom: 6%; left: 4%;">🍃</div>
+    <div class="bg-deco" style="bottom: 8%; right: 5%;">🌺</div>
+
+    <div class="app-shell">
+
+        <!-- Shared Top Bar (hidden on Start Screen) -->
+        <div id="top-bar" class="top-bar hidden">
+            <div class="player-pill">👤 <span id="player-name-display">Student</span></div>
+            <div class="top-actions">
+                <div class="star-pill">⭐ <span id="total-stars-display">0</span></div>
+                <button id="sound-btn" class="icon-btn" onclick="toggleSound()" title="Toggle Sound">🔊</button>
+            </div>
+        </div>
+
+        <!-- VIEW 1: START SCREEN -->
+        <section id="start-view" class="card">
+            <div style="font-size: 3.3rem; margin-bottom: 6px;">🦁🐒🦜</div>
+            <h1 class="title-xl">Unit 9: In The Wild!</h1>
+            <p class="subtitle">First Friends 2 (British English)</p>
+            <div class="teacher-badge">Designed by Ms. Ramezanzadeh</div>
+
+            <div>
+                <input
+                    type="text"
+                    id="student-name-input"
+                    class="name-input"
+                    placeholder="Enter Student's Full Name"
+                    maxlength="40"
+                    autocomplete="off"
+                >
+            </div>
+            <div id="name-error" class="error-text"></div>
+
+            <button class="btn btn-primary" onclick="startFromLanding()">Start Game ▶️</button>
+        </section>
+
+        <!-- VIEW 2: MAIN MENU -->
+        <section id="menu-view" class="card hidden">
+            <div style="font-size: 2.5rem; margin-bottom: 4px;">🌴🦒🐘</div>
+            <h2 class="title-xl" style="font-size: 1.75rem;">Choose a Game!</h2>
+            <div class="teacher-badge">Designed by Ms. Ramezanzadeh</div>
+
+            <button class="mode-btn mode-1" onclick="startMode('can')">
+                <div class="mode-emoji">🦜</div>
+                <div>
+                    <div class="mode-title">Can / Can't</div>
+                    <div class="mode-desc">Complete the sentence with "can" or "can't"</div>
+                </div>
+            </button>
+
+            <button class="mode-btn mode-2" onclick="startMode('animals')">
+                <div class="mode-emoji">🦁</div>
+                <div>
+                    <div class="mode-title">Animals</div>
+                    <div class="mode-desc">Listen and match the 10 wild animals</div>
+                </div>
+            </button>
+
+            <button class="mode-btn mode-3" onclick="startMode('phonics')">
+                <div class="mode-emoji">🧹</div>
+                <div>
+                    <div class="mode-title">Phonics -op</div>
+                    <div class="mode-desc">Listen &amp; tap: hop, mop, top, chop</div>
+                </div>
+            </button>
+
+            <button class="mode-btn mode-4" onclick="startMode('write')">
+                <div class="mode-emoji">✏️</div>
+                <div>
+                    <div class="mode-title">Write It!</div>
+                    <div class="mode-desc">Spell &amp; type animals, verbs &amp; -op words</div>
+                </div>
+            </button>
+        </section>
+
+        <!-- VIEW 3: GAME ARENA -->
+        <section id="game-view" class="card hidden">
+            <div class="game-header">
+                <button class="btn btn-small" onclick="goMenu()">🏠 Menu</button>
+                <div id="round-counter" class="progress-pill">1 / 8</div>
+                <div class="star-pill">⭐ <span id="round-score">0</span></div>
+            </div>
+            <div id="game-content"></div>
+        </section>
+
+        <!-- VIEW 4: FINAL SCORE SCREEN -->
+        <section id="win-view" class="card hidden">
+            <div class="win-emoji">🏆🎉</div>
+            <h2 class="title-xl" style="font-size: 2rem;">Well Done!</h2>
+            <p class="subtitle" id="win-student-name" style="margin-bottom: 6px; font-size: 1.2rem; color: #1b4332;"></p>
+            <div class="teacher-badge">Ms. Ramezanzadeh</div>
+
+            <div class="win-score-box">
+                <div style="font-size: 0.9rem; font-weight: 700; color: #854d0e;">YOUR SCORE</div>
+                <div id="win-stars" class="win-stars">⭐⭐⭐⭐⭐</div>
+                <div id="win-score-text" style="font-size: 1.65rem; font-weight: 700; color: #1b4332;">8 / 8</div>
+            </div>
+
+            <div class="win-actions">
+                <button class="btn btn-primary" style="max-width: 200px; font-size: 1.05rem;" onclick="replayMode()">🔄 Play Again</button>
+                <button class="btn btn-small" style="font-size: 1.05rem; padding: 12px 22px;" onclick="goMenu()">🏠 Main Menu</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        /* ============================================================
+           STRICT VOCABULARY: Unit 9 First Friends 2 (British English)
+           NO QUESTION FORMS — ONLY 10 animals, 6 verbs, 4 phonics -op
+           ============================================================ */
+        var ANIMALS = [
+            { word: 'crocodile', emoji: '🐊' },
+            { word: 'elephant',  emoji: '🐘' },
+            { word: 'giraffe',   emoji: '🦒' },
+            { word: 'hippo',     emoji: '🦛' },
+            { word: 'lion',      emoji: '🦁' },
+            { word: 'monkey',    emoji: '🐒' },
+            { word: 'parrot',    emoji: '🦜' },
+            { word: 'snake',     emoji: '🐍' },
+            { word: 'tiger',     emoji: '🐅' },
+            { word: 'zebra',     emoji: '🦓' }
+        ];
+
+        var CAN_ITEMS = [
+            { animal: 'crocodile', emoji: '🐊', verb: 'walk',  prompt: 'A crocodile ___ walk.',  answer: 'can',   full: 'A crocodile can walk.' },
+            { animal: 'crocodile', emoji: '🐊', verb: 'fly',   prompt: 'A crocodile ___ fly.',   answer: "can't", full: "A crocodile can't fly." },
+            { animal: 'elephant',  emoji: '🐘', verb: 'run',   prompt: 'An elephant ___ run.',   answer: 'can',   full: 'An elephant can run.' },
+            { animal: 'elephant',  emoji: '🐘', verb: 'fly',   prompt: 'An elephant ___ fly.',   answer: "can't", full: "An elephant can't fly." },
+            { animal: 'giraffe',   emoji: '🦒', verb: 'walk',  prompt: 'A giraffe ___ walk.',    answer: 'can',   full: 'A giraffe can walk.' },
+            { animal: 'giraffe',   emoji: '🦒', verb: 'climb', prompt: 'A giraffe ___ climb.',   answer: "can't", full: "A giraffe can't climb." },
+            { animal: 'hippo',     emoji: '🦛', verb: 'run',   prompt: 'A hippo ___ run.',       answer: 'can',   full: 'A hippo can run.' },
+            { animal: 'hippo',     emoji: '🦛', verb: 'jump',  prompt: 'A hippo ___ jump.',      answer: "can't", full: "A hippo can't jump." },
+            { animal: 'lion',      emoji: '🦁', verb: 'jump',  prompt: 'A lion ___ jump.',       answer: 'can',   full: 'A lion can jump.' },
+            { animal: 'lion',      emoji: '🦁', verb: 'sing',  prompt: 'A lion ___ sing.',       answer: "can't", full: "A lion can't sing." },
+            { animal: 'monkey',    emoji: '🐒', verb: 'climb', prompt: 'A monkey ___ climb.',    answer: 'can',   full: 'A monkey can climb.' },
+            { animal: 'monkey',    emoji: '🐒', verb: 'fly',   prompt: 'A monkey ___ fly.',      answer: "can't", full: "A monkey can't fly." },
+            { animal: 'parrot',    emoji: '🦜', verb: 'fly',   prompt: 'A parrot ___ fly.',      answer: 'can',   full: 'A parrot can fly.' },
+            { animal: 'parrot',    emoji: '🦜', verb: 'sing',  prompt: 'A parrot ___ sing.',     answer: 'can',   full: 'A parrot can sing.' },
+            { animal: 'snake',     emoji: '🐍', verb: 'climb', prompt: 'A snake ___ climb.',     answer: 'can',   full: 'A snake can climb.' },
+            { animal: 'snake',     emoji: '🐍', verb: 'walk',  prompt: 'A snake ___ walk.',      answer: "can't", full: "A snake can't walk." },
+            { animal: 'tiger',     emoji: '🐅', verb: 'run',   prompt: 'A tiger ___ run.',       answer: 'can',   full: 'A tiger can run.' },
+            { animal: 'tiger',     emoji: '🐅', verb: 'sing',  prompt: 'A tiger ___ sing.',      answer: "can't", full: "A tiger can't sing." },
+            { animal: 'zebra',     emoji: '🦓', verb: 'jump',  prompt: 'A zebra ___ jump.',      answer: 'can',   full: 'A zebra can jump.' },
+            { animal: 'zebra',     emoji: '🦓', verb: 'climb', prompt: 'A zebra ___ climb.',     answer: "can't", full: "A zebra can't climb." }
+        ];
+
+        // ONLY the 4 phonics -op words: hop, mop, top, chop
+        var PHONICS_ITEMS = [
+            { word: 'hop',  emoji: '🦘' },
+            { word: 'mop',  emoji: '🧹' },
+            { word: 'top',  emoji: '🪀' },
+            { word: 'chop', emoji: '🪓' }
+        ];
+
+        // 6 Action Verbs for Write It! mode
+        var VERB_ITEMS = [
+            { word: 'jump',  emoji: '🦘' },
+            { word: 'run',   emoji: '🏃' },
+            { word: 'walk',  emoji: '🚶' },
+            { word: 'climb', emoji: '🧗' },
+            { word: 'sing',  emoji: '🎤' },
+            { word: 'fly',   emoji: '🕊️' }
+        ];
+
+        // Combined pool for Write It! (10 animals + 6 verbs + 4 phonics = 20 words)
+        var WRITE_ITEMS = []
+            .concat(ANIMALS.map(function (item) { return { word: item.word, emoji: item.emoji, category: 'Animal' }; }))
+            .concat(VERB_ITEMS.map(function (item) { return { word: item.word, emoji: item.emoji, category: 'Action Verb' }; }))
+            .concat(PHONICS_ITEMS.map(function (item) { return { word: item.word, emoji: item.emoji, category: 'Phonics -op' }; }));
+
+        /* ============================================================
+           GAME STATE
+           ============================================================ */
+        var studentName = '';
+        var totalStars = 0;
+        var soundEnabled = true;
+        var currentMode = null;
+        var deck = [];
+        var roundIndex = 0;
+        var score = 0;
+        var isLocked = false;
+        var audioCtx = null;
+        var hintShown = false;
+        var autoNextTimer = null;
+        var speakTimer = null;
+        var cachedVoices = [];
+        var audioUnlocked = false;
+
+        function clearAutoNext() {
+            if (autoNextTimer) {
+                clearTimeout(autoNextTimer);
+                autoNextTimer = null;
+            }
+        }
+
+        function clearSpeakTimer() {
+            if (speakTimer) {
+                clearTimeout(speakTimer);
+                speakTimer = null;
+            }
+        }
+
+        function scheduleAutoNext(delayMs) {
+            clearAutoNext();
+            autoNextTimer = setTimeout(function () {
+                autoNextTimer = null;
+                roundIndex++;
+                renderRound();
+            }, delayMs || 1100);
+        }
+
+        /* ============================================================
+           SAFE WEB AUDIO API SOUND EFFECTS & en-GB SPEECH SYNTHESIS
+           Preloaded & unlocked on first user gesture for mobile/desktop
+           ============================================================ */
+        function loadVoices() {
+            try {
+                if ('speechSynthesis' in window) {
+                    var v = window.speechSynthesis.getVoices();
+                    if (v && v.length > 0) cachedVoices = v;
+                }
+            } catch (e) {
+                // Safe fallback
+            }
+        }
+
+        try {
+            if ('speechSynthesis' in window) {
+                loadVoices();
+                if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+                    window.speechSynthesis.onvoiceschanged = loadVoices;
+                }
+            }
+        } catch (e) {
+            // Safe fallback
+        }
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            audioUnlocked = true;
+            try {
+                var AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) {
+                    if (!audioCtx) audioCtx = new AudioCtx();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                }
+            } catch (e) {
+                // Safe fallback
+            }
+            try {
+                if ('speechSynthesis' in window) {
+                    loadVoices();
+                    if (window.speechSynthesis.paused) {
+                        window.speechSynthesis.resume();
+                    }
+                    // Warm up iOS/Safari & Chrome speech engine with a silent utterance
+                    var warm = new SpeechSynthesisUtterance('');
+                    warm.volume = 0;
+                    window.speechSynthesis.speak(warm);
+                }
+            } catch (e) {
+                // Safe fallback
+            }
+        }
+
+        // Unlock audio on the very first click or touch anywhere
+        document.addEventListener('click', unlockAudio, { once: true });
+        document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+
+        function playTone(freq, type, duration, delay) {
+            if (!soundEnabled) return;
+            try {
+                var AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                var osc = audioCtx.createOscillator();
+                var gain = audioCtx.createGain();
+                osc.type = type || 'sine';
+                var start = audioCtx.currentTime + (delay || 0);
+                osc.frequency.setValueAtTime(freq, start);
+                gain.gain.setValueAtTime(0.15, start);
+                gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(start);
+                osc.stop(start + duration);
+            } catch (e) {
+                // Safe fallback: ignore audio errors
+            }
+        }
+
+        function chimeCorrect() {
+            playTone(523.25, 'sine', 0.14, 0);
+            playTone(659.25, 'sine', 0.14, 0.1);
+            playTone(783.99, 'sine', 0.24, 0.2);
+        }
+
+        function chimeWrong() {
+            playTone(260, 'triangle', 0.15, 0);
+            playTone(200, 'triangle', 0.2, 0.12);
+        }
+
+        function chimeClick() {
+            playTone(440, 'sine', 0.06, 0);
+        }
+
+        function chimeWin() {
+            playTone(523.25, 'triangle', 0.14, 0);
+            playTone(659.25, 'triangle', 0.14, 0.12);
+            playTone(783.99, 'triangle', 0.14, 0.24);
+            playTone(1046.5, 'triangle', 0.38, 0.36);
+        }
+
+        function pickBestEnglishVoice() {
+            if (!cachedVoices || cachedVoices.length === 0) loadVoices();
+            var voices = cachedVoices || [];
+            var i, lang;
+
+            // 1. Prefer British English (en-GB)
+            for (i = 0; i < voices.length; i++) {
+                lang = (voices[i].lang || '').toLowerCase();
+                if (lang === 'en-gb' || lang.indexOf('en-gb') === 0) return voices[i];
+            }
+            // 2. Fallback to US English (en-US)
+            for (i = 0; i < voices.length; i++) {
+                lang = (voices[i].lang || '').toLowerCase();
+                if (lang === 'en-us' || lang.indexOf('en-us') === 0) return voices[i];
+            }
+            // 3. Fallback to any available English voice (en-*)
+            for (i = 0; i < voices.length; i++) {
+                lang = (voices[i].lang || '').toLowerCase();
+                if (lang.indexOf('en') === 0) return voices[i];
+            }
+            // 4. Fallback to default browser voice
+            return null;
+        }
+
+        function speakUK(text) {
+            if (!soundEnabled || !text) return;
+            try {
+                if (!('speechSynthesis' in window)) return;
+                clearSpeakTimer();
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (errCancel) {
+                    // Safe fallback
+                }
+
+                // Wait ~60ms after cancel() to fix Chrome/Safari silent queue bug
+                speakTimer = setTimeout(function () {
+                    speakTimer = null;
+                    try {
+                        if (window.speechSynthesis.paused) {
+                            window.speechSynthesis.resume();
+                        }
+                        var utter = new SpeechSynthesisUtterance(String(text));
+                        utter.lang = 'en-GB';
+                        utter.rate = 0.88;
+                        utter.pitch = 1.0;
+
+                        var selectedVoice = pickBestEnglishVoice();
+                        if (selectedVoice) {
+                            utter.voice = selectedVoice;
+                            utter.lang = selectedVoice.lang || 'en-GB';
+                        }
+
+                        window.speechSynthesis.speak(utter);
+                    } catch (errSpeak) {
+                        // Safe fallback: ignore speech errors
+                    }
+                }, 60);
+            } catch (e) {
+                // Safe fallback: ignore speech errors
+            }
+        }
+
+        function toggleSound() {
+            unlockAudio();
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) chimeClick();
+        }
+
+        /* ============================================================
+           HELPERS & NAVIGATION
+           ============================================================ */
+        function shuffle(list) {
+            var arr = list.slice();
+            for (var i = arr.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+            return arr;
+        }
+
+        function showView(id) {
+            var views = ['start-view', 'menu-view', 'game-view', 'win-view'];
+            for (var i = 0; i < views.length; i++) {
+                document.getElementById(views[i]).classList.toggle('hidden', views[i] !== id);
+            }
+            document.getElementById('top-bar').classList.toggle('hidden', id === 'start-view');
+        }
+
+        function updateCounters() {
+            document.getElementById('player-name-display').textContent = studentName;
+            document.getElementById('total-stars-display').textContent = totalStars;
+            document.getElementById('round-score').textContent = score;
+            document.getElementById('round-counter').textContent = Math.min(roundIndex + 1, deck.length) + ' / ' + deck.length;
+        }
+
+        function startFromLanding() {
+            unlockAudio();
+            var input = document.getElementById('student-name-input');
+            var err = document.getElementById('name-error');
+            var val = (input.value || '').trim();
+            if (!val) {
+                err.textContent = "Please enter the student's full name!";
+                input.classList.remove('shake');
+                void input.offsetWidth;
+                input.classList.add('shake');
+                return;
+            }
+            err.textContent = '';
+            studentName = val;
+            chimeClick();
+            updateCounters();
+            showView('menu-view');
+        }
+
+        document.getElementById('student-name-input').addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') startFromLanding();
+        });
+
+        function goMenu() {
+            clearAutoNext();
+            clearSpeakTimer();
+            chimeClick();
+            updateCounters();
+            showView('menu-view');
+        }
+
+        function replayMode() {
+            clearAutoNext();
+            clearSpeakTimer();
+            if (currentMode) startMode(currentMode);
+        }
+
+        /* ============================================================
+           GAME CONTROLLER
+           ============================================================ */
+        function startMode(mode) {
+            unlockAudio();
+            clearAutoNext();
+            clearSpeakTimer();
+            chimeClick();
+            updateCounters();
+            showView('menu-view');
+        }
+
+        function replayMode() {
+            clearAutoNext();
+            if (currentMode) startMode(currentMode);
+        }
+
+        /* ============================================================
+           GAME CONTROLLER
+           ============================================================ */
+        function startMode(mode) {
+            clearAutoNext();
+            chimeClick();
+            currentMode = mode;
+            roundIndex = 0;
+            score = 0;
+            isLocked = false;
+
+            if (mode === 'can') {
+                deck = shuffle(CAN_ITEMS).slice(0, 10);
+            } else if (mode === 'animals') {
+                deck = shuffle(ANIMALS);
+            } else if (mode === 'phonics') {
+                deck = shuffle(PHONICS_ITEMS.concat(PHONICS_ITEMS));
+            } else if (mode === 'write') {
+                deck = shuffle(WRITE_ITEMS).slice(0, 10);
+            }
+
+            showView('game-view');
+            renderRound();
+        }
+
+        function renderRound() {
+            clearAutoNext();
+            if (roundIndex >= deck.length) {
+                showWinScreen();
+                return;
+            }
+            isLocked = false;
+            hintShown = false;
+            updateCounters();
+
+            if (currentMode === 'can') renderCanRound();
+            else if (currentMode === 'animals') renderAnimalsRound();
+            else if (currentMode === 'phonics') renderPhonicsRound();
+            else if (currentMode === 'write') renderWriteRound();
+        }
+
+        /* ============================================================
+           MODE 1: "Can / Can't" (Purely Visual — NO Audio/Voice)
+           ============================================================ */
+        function renderCanRound() {
+            var item = deck[roundIndex];
+            document.getElementById('game-content').innerHTML =
+                '<div class="big-emoji-circle">' + item.emoji + '</div>' +
+                '<div class="animal-label">' + item.animal + '</div>' +
+                '<div id="can-sentence" class="question-text">' + item.prompt + '</div>' +
+                '<div class="grid-2">' +
+                    '<button id="btn-ans-can" class="btn btn-neutral" onclick="answerCan(\'can\')">can</button>' +
+                    '<button id="btn-ans-cant" class="btn btn-neutral" onclick="answerCan(\'can\\\'t\')">can\'t</button>' +
+                '</div>' +
+                '<div id="feedback-area"></div>';
+        }
+
+        function answerCan(choice) {
+            if (isLocked) return;
+            isLocked = true;
+            var item = deck[roundIndex];
+            var isCorrect = (choice === item.answer);
+            var canBtn = document.getElementById('btn-ans-can');
+            var cantBtn = document.getElementById('btn-ans-cant');
+            var chosenBtn = (choice === 'can') ? canBtn : cantBtn;
+            var correctBtn = (item.answer === 'can') ? canBtn : cantBtn;
+            var sentenceEl = document.getElementById('can-sentence');
+            var area = document.getElementById('feedback-area');
+
+            if (sentenceEl) sentenceEl.textContent = item.full;
+
+            if (isCorrect) {
+                score++;
+                totalStars++;
+                updateCounters();
+                chimeCorrect();
+                chosenBtn.classList.add('state-correct');
+                area.innerHTML =
+                    '<div class="feedback-box">' +
+                        '<div class="feedback-title">🌟 Great job!</div>' +
+                        '<div class="feedback-sentence">' + item.full + '</div>' +
+                    '</div>';
+                scheduleAutoNext(1100);
+            } else {
+                chimeWrong();
+                chosenBtn.classList.add('state-wrong');
+                correctBtn.classList.add('state-correct');
+                area.innerHTML =
+                    '<div class="feedback-box wrong">' +
+                        '<div class="feedback-title">Good try!</div>' +
+                        '<div class="feedback-sentence">' + item.full + '</div>' +
+                        '<button class="btn btn-next" onclick="nextRound()">Next ➡️</button>' +
+                    '</div>';
+            }
+        }
+
+        /* ============================================================
+           MODE 2: "Animals" (Listen & Match the 10 Animals)
+           ============================================================ */
+        function renderAnimalsRound() {
+            var target = deck[roundIndex];
+            var distractors = shuffle(ANIMALS.filter(function (a) {
+                return a.word !== target.word;
+            })).slice(0, 3);
+            var options = shuffle([target].concat(distractors));
+
+            var cardsHtml = '';
+            for (var i = 0; i < options.length; i++) {
+                cardsHtml +=
+                    '<button class="phonics-card" onclick="answerAnimal(\'' + options[i].word + '\', this)">' +
+                        '<span class="p-emoji">' + options[i].emoji + '</span>' +
+                        '<span class="p-word">' + options[i].word + '</span>' +
+                    '</button>';
+            }
+
+            document.getElementById('game-content').innerHTML =
+                '<div class="animal-label" style="margin-bottom:6px;">Animals</div>' +
+                '<div class="question-text">Listen and tap: <strong>' + target.word + '</strong></div>' +
+                '<button class="btn btn-speaker" style="font-size:1.1rem; padding:12px 26px;" onclick="speakUK(\'' + target.word + '\')">🔊 Replay Audio</button>' +
+                '<div class="grid-2">' + cardsHtml + '</div>' +
+                '<div id="feedback-area"></div>';
+
+            setTimeout(function () { speakUK(target.word); }, 200);
+        }
+
+        function answerAnimal(word, btn) {
+            if (isLocked) return;
+            var target = deck[roundIndex];
+            var area = document.getElementById('feedback-area');
+
+            if (word === target.word) {
+                isLocked = true;
+                score++;
+                totalStars++;
+                updateCounters();
+                chimeCorrect();
+                btn.classList.add('state-correct');
+                speakUK(target.word);
+                area.innerHTML =
+                    '<div class="feedback-box">' +
+                        '<div class="feedback-title">🎉 Yes! ' + target.word + '!</div>' +
+                    '</div>';
+                scheduleAutoNext(1100);
+            } else {
+                chimeWrong();
+                btn.classList.add('state-wrong', 'shake');
+                area.innerHTML =
+                    '<div class="feedback-box wrong">' +
+                        '<div class="feedback-title">Try again! Listen carefully.</div>' +
+                    '</div>';
+                speakUK(target.word);
+            }
+        }
+
+        /* ============================================================
+           MODE 3: "Phonics -op" (FIXED: hop, mop, top, chop)
+           ============================================================ */
+        function renderPhonicsRound() {
+            var target = deck[roundIndex];
+            var options = shuffle(PHONICS_ITEMS);
+
+            var cardsHtml = '';
+            for (var i = 0; i < options.length; i++) {
+                cardsHtml +=
+                    '<button class="phonics-card" onclick="answerPhonics(\'' + options[i].word + '\', this)">' +
+                        '<span class="p-emoji">' + options[i].emoji + '</span>' +
+                        '<span class="p-word">' + options[i].word + '</span>' +
+                    '</button>';
+            }
+
+            document.getElementById('game-content').innerHTML =
+                '<div class="animal-label" style="margin-bottom:6px;">Phonics -op</div>' +
+                '<div class="question-text">Listen and tap: <strong>' + target.word + '</strong></div>' +
+                '<button class="btn btn-speaker" style="font-size:1.1rem; padding:12px 26px;" onclick="speakUK(\'' + target.word + '\')">🔊 Replay Audio</button>' +
+                '<div class="grid-2">' + cardsHtml + '</div>' +
+                '<div id="feedback-area"></div>';
+
+            setTimeout(function () { speakUK(target.word); }, 200);
+        }
+
+        function answerPhonics(word, btn) {
+            if (isLocked) return;
+            var target = deck[roundIndex];
+            var area = document.getElementById('feedback-area');
+
+            if (word === target.word) {
+                isLocked = true;
+                score++;
+                totalStars++;
+                updateCounters();
+                chimeCorrect();
+                btn.classList.add('state-correct');
+                speakUK(target.word);
+                area.innerHTML =
+                    '<div class="feedback-box">' +
+                        '<div class="feedback-title">🎉 Yes! ' + target.word + '!</div>' +
+                    '</div>';
+                scheduleAutoNext(1100);
+            } else {
+                chimeWrong();
+                btn.classList.add('state-wrong', 'shake');
+                area.innerHTML =
+                    '<div class="feedback-box wrong">' +
+                        '<div class="feedback-title">Try again! Listen carefully.</div>' +
+                    '</div>';
+                speakUK(target.word);
+            }
+        }
+
+        /* ============================================================
+           MODE 4: "Write It!" (Spelling & Writing Practice)
+           ============================================================ */
+        function scrambleWord(word) {
+            if (word.length <= 2) return word.split('').reverse().join(' ');
+            var arr = word.split('');
+            var scrambled = shuffle(arr).join('');
+            if (scrambled === word) {
+                scrambled = arr.reverse().join('');
+            }
+            return scrambled.split('').join(' ');
+        }
+
+        function renderWriteRound() {
+            var item = deck[roundIndex];
+            var scrambled = scrambleWord(item.word);
+            var blanks = '';
+            for (var i = 0; i < item.word.length; i++) {
+                blanks += (i === 0 ? item.word[0] : '_') + ' ';
+            }
+
+            document.getElementById('game-content').innerHTML =
+                '<div class="big-emoji-circle">' + item.emoji + '</div>' +
+                '<div class="animal-label">' + item.category + '</div>' +
+                '<div class="question-text">Listen and write the word!</div>' +
+                '<button class="btn btn-speaker" onclick="speakUK(\'' + item.word + '\')">🔊 Replay Audio</button>' +
+                '<div id="write-hint-box" style="margin-bottom:12px; font-weight:700; color:#0369a1; background:#e0f2fe; border:2px solid #7dd3fc; border-radius:14px; padding:8px 12px; display:none;">' +
+                    'Hint: <span style="letter-spacing:2px;">' + blanks.trim() + '</span> &nbsp;|&nbsp; Letters: <span style="color:#be185d;">' + scrambled + '</span>' +
+                '</div>' +
+                '<div style="margin-bottom:12px;">' +
+                    '<input type="text" id="write-input" class="name-input" placeholder="Type the word here..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" style="text-transform:lowercase;">' +
+                '</div>' +
+                '<div class="builder-actions">' +
+                    '<button class="btn btn-primary" style="max-width:170px; font-size:1.05rem; padding:12px 20px;" onclick="checkWriteAnswer()">Check ✅</button>' +
+                    '<button class="btn btn-small" style="font-size:1rem; padding:12px 18px;" onclick="toggleWriteHint()">💡 Hint</button>' +
+                '</div>' +
+                '<div id="feedback-area"></div>';
+
+            var inputEl = document.getElementById('write-input');
+            if (inputEl) {
+                inputEl.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter') checkWriteAnswer();
+                });
+            }
+
+            setTimeout(function () { speakUK(item.word); }, 200);
+        }
+
+        function toggleWriteHint() {
+            var box = document.getElementById('write-hint-box');
+            if (!box) return;
+            hintShown = !hintShown;
+            box.style.display = hintShown ? 'block' : 'none';
+            chimeClick();
+        }
+
+        function checkWriteAnswer() {
+            if (isLocked) return;
+            var inputEl = document.getElementById('write-input');
+            var area = document.getElementById('feedback-area');
+            var item = deck[roundIndex];
+            var typed = ((inputEl && inputEl.value) || '').trim().toLowerCase();
+
+            if (!typed) {
+                if (inputEl) {
+                    inputEl.classList.remove('shake');
+                    void inputEl.offsetWidth;
+                    inputEl.classList.add('shake');
+                }
+                area.innerHTML =
+                    '<div class="feedback-box wrong">' +
+                        '<div class="feedback-title">Please type the word first!</div>' +
+                    '</div>';
+                return;
+            }
+
+            isLocked = true;
+            if (inputEl) inputEl.disabled = true;
+
+            if (typed === item.word.toLowerCase()) {
+                score++;
+                totalStars++;
+                updateCounters();
+                chimeCorrect();
+                if (inputEl) inputEl.classList.add('state-correct');
+                area.innerHTML =
+                    '<div class="feedback-box">' +
+                        '<div class="feedback-title">🌟 Great spelling!</div>' +
+                        '<div class="feedback-sentence">' + item.word + '</div>' +
+                    '</div>';
+                speakUK(item.word);
+                scheduleAutoNext(1100);
+            } else {
+                chimeWrong();
+                if (inputEl) inputEl.classList.add('state-wrong');
+                area.innerHTML =
+                    '<div class="feedback-box wrong">' +
+                        '<div class="feedback-title">Good try! The correct spelling is:</div>' +
+                        '<div class="feedback-sentence" style="font-size:1.35rem; color:#1b4332; letter-spacing:1px;">' + item.word + '</div>' +
+                        '<button class="btn btn-next" onclick="nextRound()">Next ➡️</button>' +
+                    '</div>';
+                speakUK(item.word);
+            }
+        }
+
+        function nextRound() {
+            clearAutoNext();
+            chimeClick();
+            roundIndex++;
+            renderRound();
+        }
+
+        /* ============================================================
+           FINAL SCORE SCREEN
+           ============================================================ */
+        function showWinScreen() {
+            chimeWin();
+            var total = deck.length;
+            var ratio = score / total;
+            var starsCount = ratio === 1 ? 5 : ratio >= 0.8 ? 4 : ratio >= 0.6 ? 3 : 2;
+            var starsText = '';
+            for (var i = 0; i < starsCount; i++) starsText += '⭐';
+
+            document.getElementById('win-student-name').textContent = studentName;
+            document.getElementById('win-stars').textContent = starsText;
+            document.getElementById('win-score-text').textContent = score + ' / ' + total;
+            showView('win-view');
+        }
+    </script>
+</body>
+</html>
